@@ -1,0 +1,4 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { PageIntro, ContactSection, pageHead } from '@/components/barber-site';
+export const Route = createFileRoute('/contato')({ head: () => pageHead('Contato e horários', 'Endereço, contato e horários ilustrativos do BARBER CLUB. Experimente o agendamento demonstrativo.'), component: Contact });
+function Contact() { return <><PageIntro eyebrow="O clube está de portas abertas" title="Seu momento começa aqui" description="Encontre os nossos horários e contatos ilustrativos e experimente escolher seu próximo horário." /><div className="mt-12"><ContactSection /></div></>; }

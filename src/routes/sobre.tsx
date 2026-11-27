@@ -1,0 +1,4 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { PageIntro, AboutSection, pageHead } from '@/components/barber-site';
+export const Route = createFileRoute('/sobre')({ head: () => pageHead('Nossa história', 'Conheça a essência do BARBER CLUB, uma barbearia fictícia que une tradição e estilo contemporâneo.'), component: About });
+function About() { return <><PageIntro eyebrow="Mais que uma barbearia" title="Bem-vindo ao clube" description="Um espaço criado para celebrar a autenticidade, a boa conversa e o prazer de cuidar de si." /><div className="mt-12"><AboutSection full /></div></>; }
