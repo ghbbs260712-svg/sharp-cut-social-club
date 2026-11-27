@@ -31,5 +31,5 @@ use the editor.
 
 ## Project architecture
 - Keep shared navigation, footer, presentation sections and demo dialogs in the browser-safe site module; leaf routes compose them and own their page metadata to keep navigation and styling consistent.
-- Booking is a frontend-only simulation with an explicit fictional-reservation notice; never present it as a saved or transmitted reservation without implementing persistence.
+- Booking uses a shared browser-safe WhatsApp URL helper, including the selected service and fictional-reservation context; use recipient-free sharing until an authorized number is supplied, never the fictional display phone.
 - Use asset JSON pointers for generated photos and global semantic CSS tokens for the visual system to keep media portable and styling consistent.

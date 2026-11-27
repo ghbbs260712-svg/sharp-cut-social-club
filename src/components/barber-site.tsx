@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router';
-import { useState, type FormEvent } from 'react';
-import { ArrowRight, ArrowDown, Scissors, Menu, X, CalendarDays, Award, Sparkles, ShieldCheck, MapPin, Phone, Mail, Clock, CheckCircle2, Plus } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { buildWhatsAppUrl } from '@/lib/whatsapp';
+import { ArrowRight, ArrowDown, Scissors, Menu, X, CalendarDays, Award, Sparkles, ShieldCheck, MapPin, Phone, Mail, Clock, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import interior from '@/assets/barber-interior.asset.json';
@@ -22,24 +23,26 @@ const navigation = [
   { to: '/galeria', label: 'Galeria' }, { to: '/sobre', label: 'Sobre' }, { to: '/contato', label: 'Contato' },
 ] as const;
 
-export function Brand() {
-  return <Link to="/" className="brand" aria-label="BARBER CLUB — Início"><span className="brand-icon"><Scissors size={23} strokeWidth={1.4} /></span><div><div className="brand-name">BARBER <span>CLUB</span></div><div className="brand-caption">Barbearia · Estilo · Tradição</div></div></Link>;
+export function Brand({ onNavigate }: { onNavigate?: () => void }) {
+  return <Link to="/" onClick={onNavigate} className="brand" aria-label="BARBER CLUB — Início"><span className="brand-icon"><Scissors size={23} strokeWidth={1.4} /></span><div><div className="brand-name">BARBER <span>CLUB</span></div><div className="brand-caption">Barbearia · Estilo · Tradição</div></div></Link>;
 }
 
 export function BookingButton({ label = 'Agende seu horário', service = 'Corte masculino' }: { label?: string; service?: string }) {
-  const [open, setOpen] = useState(false);
-  const [result, setResult] = useState<{ name: string; service: string; date: string; time: string } | null>(null);
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    setResult({ name: String(data.get('name')), service: String(data.get('service')), date: String(data.get('date')), time: String(data.get('time')) });
-  }
-  return <><Button variant="gold" onClick={() => { setResult(null); setOpen(true); }}><CalendarDays />{label}<ArrowRight /></Button><Dialog open={open} onOpenChange={setOpen}><DialogContent><DialogTitle className="font-display text-3xl uppercase">{result ? 'Seu estilo, seu horário' : 'Agende seu horário'}</DialogTitle><DialogDescription>BARBER CLUB é uma barbearia fictícia. Este agendamento é demonstrativo e não cria uma reserva real.</DialogDescription>{result ? <div className="booking-result"><CheckCircle2 /><h3 className="font-display text-2xl">Tudo pronto, {result.name}.</h3><p>{result.service}<br />{result.date.split('-').reverse().join('/')} às {result.time}<br />Simulação concluída. Nenhuma reserva foi enviada.</p><Button variant="gold" onClick={() => setOpen(false)}>Concluir <ArrowRight /></Button></div> : <form className="booking-form" onSubmit={submit}><label>Seu nome<input name="name" placeholder="Como podemos chamar você?" autoComplete="given-name" required maxLength={60} /></label><label>Serviço<select name="service" defaultValue={service}>{services.map(item => <option key={item.name}>{item.name}</option>)}<option>Corte + barba</option></select></label><div className="form-grid"><label>Data<input name="date" type="date" required /></label><label>Horário<select name="time" defaultValue="10:00">{['09:00','10:00','11:00','14:00','15:00','16:00','17:00'].map(time => <option key={time}>{time}</option>)}</select></label></div><Button variant="gold" type="submit">Simular agendamento <ArrowRight /></Button></form>}</DialogContent></Dialog></>;
+  return <Button variant="gold" asChild><a href={buildWhatsAppUrl(service)} target="_blank" rel="noopener noreferrer" title="Abrir WhatsApp para escolher um contato · Agendamento demonstrativo"><CalendarDays /><span>{label}</span><ArrowRight /></a></Button>;
 }
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  return <header className="site-header"><div className="site-container header-inner"><Brand /><nav className="desktop-nav" aria-label="Navegação principal">{navigation.map(item => <Link key={item.to} to={item.to} activeOptions={{ exact: true }} className="nav-link">{item.label}</Link>)}</nav><div className="header-booking"><BookingButton label="Agendar horário" /></div><Button variant="ghost" size="icon" className="mobile-trigger" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button></div>{menuOpen && <nav className="mobile-nav" aria-label="Navegação móvel">{navigation.map(item => <Link key={item.to} to={item.to} className="nav-link" onClick={() => setMenuOpen(false)}>{item.label}</Link>)}<BookingButton /></nav>}</header>;
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') setMenuOpen(false); };
+    const desktop = window.matchMedia('(min-width: 1001px)');
+    const closeOnDesktop = () => { if (desktop.matches) setMenuOpen(false); };
+    document.addEventListener('keydown', closeOnEscape);
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => { document.removeEventListener('keydown', closeOnEscape); desktop.removeEventListener('change', closeOnDesktop); };
+  }, [menuOpen]);
+  return <header className="site-header"><div className="site-container header-inner"><Brand onNavigate={() => setMenuOpen(false)} /><nav className="desktop-nav" aria-label="Navegação principal">{navigation.map(item => <Link key={item.to} to={item.to} activeOptions={{ exact: true }} className="nav-link">{item.label}</Link>)}</nav><div className="header-booking"><BookingButton label="Agendar horário" /></div><Button variant="ghost" size="icon" className="mobile-trigger" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button></div>{menuOpen && <nav id="mobile-navigation" className="mobile-nav" aria-label="Navegação móvel">{navigation.map(item => <Link key={item.to} to={item.to} activeOptions={{ exact: true }} className="nav-link" onClick={() => setMenuOpen(false)}>{item.label}</Link>)}<BookingButton /></nav>}</header>;
 }
 
 export function Hero() {
@@ -60,15 +63,15 @@ export function AboutSection({ full = false }: { full?: boolean }) {
 
 export function GallerySection() {
   const [selected, setSelected] = useState<(typeof photos)[number] | null>(null);
-  return <section className="section"><div className="site-container"><SectionHeading eyebrow="Dentro do BARBER CLUB" title="Um lugar à altura do seu estilo" description="Cada canto, cada gesto, cada detalhe. Sinta a atmosfera do nosso clube." /><div className="gallery-grid">{photos.map(photo => <Button variant="ghost" className="gallery-item" key={photo.title} onClick={() => setSelected(photo)} aria-label={`Ampliar imagem: ${photo.title}`}><img src={photo.src} alt={photo.alt} loading="lazy" /><span>{photo.title} <Plus size={11} className="inline ml-2" /></span></Button>)}</div></div><Dialog open={selected !== null} onOpenChange={open => { if (!open) setSelected(null); }}><DialogContent className="max-w-4xl"><DialogTitle className="font-display text-2xl">{selected?.title}</DialogTitle><DialogDescription>Um olhar sobre o BARBER CLUB.</DialogDescription>{selected && <img src={selected.src} alt={selected.alt} className="w-full max-h-[70vh] object-contain" />}</DialogContent></Dialog></section>;
+  return <section className="section"><div className="site-container"><SectionHeading eyebrow="Dentro do BARBER CLUB" title="Um lugar à altura do seu estilo" description="Cada canto, cada gesto, cada detalhe. Sinta a atmosfera do nosso clube." /><div className="gallery-grid">{photos.map(photo => <Button variant="ghost" className="gallery-item" key={photo.title} onClick={() => setSelected(photo)} aria-label={`Ampliar imagem: ${photo.title}`}><img src={photo.src} alt={photo.alt} loading="lazy" /><span>{photo.title} <Plus size={11} className="inline ml-2" /></span></Button>)}</div></div><Dialog open={selected !== null} onOpenChange={open => { if (!open) setSelected(null); }}><DialogContent className="gallery-dialog"><DialogTitle className="font-display text-2xl">{selected?.title}</DialogTitle><DialogDescription>Um olhar sobre o BARBER CLUB.</DialogDescription>{selected && <img src={selected.src} alt={selected.alt} className="gallery-expanded-image" />}</DialogContent></Dialog></section>;
 }
 
 export function PricesSection() {
-  return <section className="section"><div className="site-container"><div className="price-list">{[...services, { name: 'Corte + barba', description: 'A experiência completa: corte masculino e ritual de barba.', price: 'R$ 100', time: '70 min' }].map(item => <div className="price-row" key={item.name}><div><h3>{item.name}</h3><p>{item.description} · {item.time}</p></div><strong>{item.price}</strong></div>)}<p className="text-xs text-muted-foreground mt-6">Valores fictícios para esta barbearia demonstrativa.</p><div className="mt-8"><BookingButton /></div></div></div></section>;
+  return <section className="section"><div className="site-container"><div className="price-list"><ul aria-label="Serviços e preços fictícios">{[...services, { name: 'Corte + barba', description: 'A experiência completa: corte masculino e ritual de barba.', price: 'R$ 100', time: '70 min' }].map(item => <li className="price-row" key={item.name}><div><h3>{item.name}</h3><p>{item.description} · {item.time}</p></div><strong>{item.price}</strong></li>)}</ul><p className="text-xs text-muted-foreground mt-6">Valores fictícios para esta barbearia demonstrativa.</p><div className="mt-8"><BookingButton /></div></div></div></section>;
 }
 
 export function ContactSection() {
-  return <section className="section section-alt"><div className="site-container contact-grid"><div><div className="eyebrow">Seu próximo encontro com o estilo</div><h2>Esperamos por você.</h2><div className="contact-line"><MapPin /><div>Rua dos Cavalheiros, 128 — Vila Imperial<small>Cidade fictícia de Nova Aurora · Brasil<br />Endereço ilustrativo, sem estabelecimento real.</small></div></div><div className="contact-line"><Phone /><div>(00) 90000-0128<small>Telefone fictício</small></div></div><div className="contact-line"><Mail /><div>contato@barberclub.example<small>E-mail ilustrativo</small></div></div><div className="mt-5"><BookingButton /></div></div><div><div className="eyebrow"><Clock size={13} /> Reserve um momento para você</div><h2>Horários do clube</h2><div className="mt-6"><div className="hours-row"><span>Segunda a sexta</span><span>09h às 20h</span></div><div className="hours-row"><span>Sábado</span><span>09h às 18h</span></div><div className="hours-row"><span>Domingo e feriados</span><span>Fechado</span></div></div><p className="text-xs text-muted-foreground mt-5">Horários fictícios · Atendimento com hora marcada.</p></div></div></section>;
+  return <section className="section section-alt"><div className="site-container contact-grid"><div><div className="eyebrow">Seu próximo encontro com o estilo</div><h2>Esperamos por você.</h2><div className="contact-line"><MapPin /><div>Rua dos Cavalheiros, 128 — Vila Imperial<small>Cidade fictícia de Nova Aurora · Brasil<br />Endereço ilustrativo, sem estabelecimento real.</small></div></div><div className="contact-line"><Phone /><div>(00) 90000-0128<small>Telefone fictício</small></div></div><div className="contact-line"><Mail /><div>contato@barberclub.example<small>E-mail ilustrativo</small></div></div><div className="mt-5"><BookingButton /></div><p className="booking-notice">Demonstração via WhatsApp: escolha um contato para compartilhar a mensagem. Nenhuma reserva é confirmada.</p></div><div><div className="eyebrow"><Clock size={13} /> Reserve um momento para você</div><h2>Horários do clube</h2><div className="mt-6"><div className="hours-row"><span>Segunda a sexta</span><span>09h às 20h</span></div><div className="hours-row"><span>Sábado</span><span>09h às 18h</span></div><div className="hours-row"><span>Domingo e feriados</span><span>Fechado</span></div></div><p className="text-xs text-muted-foreground mt-5">Horários fictícios · Atendimento com hora marcada.</p></div></div></section>;
 }
 
 export function Footer() {
