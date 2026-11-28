@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as GaleriaRouteImport } from './routes/galeria'
+import { Route as MeusAgendamentosRouteImport } from './routes/meus-agendamentos'
 import { Route as PrecosRouteImport } from './routes/precos'
 import { Route as ServicosRouteImport } from './routes/servicos'
 import { Route as SobreRouteImport } from './routes/sobre'
@@ -29,6 +30,11 @@ const ContatoRoute = ContatoRouteImport.update({
 const GaleriaRoute = GaleriaRouteImport.update({
   id: '/galeria',
   path: '/galeria',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MeusAgendamentosRoute = MeusAgendamentosRouteImport.update({
+  id: '/meus-agendamentos',
+  path: '/meus-agendamentos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrecosRoute = PrecosRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
   '/galeria': typeof GaleriaRoute
+  '/meus-agendamentos': typeof MeusAgendamentosRoute
   '/precos': typeof PrecosRoute
   '/servicos': typeof ServicosRoute
   '/sobre': typeof SobreRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
   '/galeria': typeof GaleriaRoute
+  '/meus-agendamentos': typeof MeusAgendamentosRoute
   '/precos': typeof PrecosRoute
   '/servicos': typeof ServicosRoute
   '/sobre': typeof SobreRoute
@@ -68,20 +76,36 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
   '/galeria': typeof GaleriaRoute
+  '/meus-agendamentos': typeof MeusAgendamentosRoute
   '/precos': typeof PrecosRoute
   '/servicos': typeof ServicosRoute
   '/sobre': typeof SobreRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/contato' | '/galeria' | '/precos' | '/servicos' | '/sobre'
+  fullPaths:
+    | '/'
+    | '/contato'
+    | '/galeria'
+    | '/meus-agendamentos'
+    | '/precos'
+    | '/servicos'
+    | '/sobre'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contato' | '/galeria' | '/precos' | '/servicos' | '/sobre'
+  to:
+    | '/'
+    | '/contato'
+    | '/galeria'
+    | '/meus-agendamentos'
+    | '/precos'
+    | '/servicos'
+    | '/sobre'
   id:
     | '__root__'
     | '/'
     | '/contato'
     | '/galeria'
+    | '/meus-agendamentos'
     | '/precos'
     | '/servicos'
     | '/sobre'
@@ -91,6 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContatoRoute: typeof ContatoRoute
   GaleriaRoute: typeof GaleriaRoute
+  MeusAgendamentosRoute: typeof MeusAgendamentosRoute
   PrecosRoute: typeof PrecosRoute
   ServicosRoute: typeof ServicosRoute
   SobreRoute: typeof SobreRoute
@@ -117,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/galeria'
       fullPath: '/galeria'
       preLoaderRoute: typeof GaleriaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/meus-agendamentos': {
+      id: '/meus-agendamentos'
+      path: '/meus-agendamentos'
+      fullPath: '/meus-agendamentos'
+      preLoaderRoute: typeof MeusAgendamentosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/precos': {
@@ -147,6 +179,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContatoRoute: ContatoRoute,
   GaleriaRoute: GaleriaRoute,
+  MeusAgendamentosRoute: MeusAgendamentosRoute,
   PrecosRoute: PrecosRoute,
   ServicosRoute: ServicosRoute,
   SobreRoute: SobreRoute,

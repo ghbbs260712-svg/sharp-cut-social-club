@@ -10,3 +10,9 @@
 - [x] Ajustar espaçamento, alinhamento e organização de serviços e preços em celulares e tablets.
 - [x] Testar galeria, links e telas menores, preservando a identidade visual.
 - [ ] Configurar destinatário direto do WhatsApp — aguarda número autorizado do usuário.
+
+## Meus Agendamentos
+- [x] Criar interface de consulta por WhatsApp e lista de agendamentos com confirmação de cancelamento.
+- [x] Bloquear cancelamentos de horários passados e preservar o histórico na interface.
+- [x] Testar validações, navegação, confirmação e estados sem banco conectado.
+- [ ] Ativar consulta e cancelamento reais — requer Lovable Cloud, verificação de posse do WhatsApp e provedor de mensagens.

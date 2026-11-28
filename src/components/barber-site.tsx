@@ -20,7 +20,7 @@ export const services = [
 ];
 const navigation = [
   { to: '/', label: 'Início' }, { to: '/servicos', label: 'Serviços' }, { to: '/precos', label: 'Preços' },
-  { to: '/galeria', label: 'Galeria' }, { to: '/sobre', label: 'Sobre' }, { to: '/contato', label: 'Contato' },
+  { to: '/galeria', label: 'Galeria' }, { to: '/sobre', label: 'Sobre' }, { to: '/meus-agendamentos', label: 'Agendamentos' }, { to: '/contato', label: 'Contato' },
 ] as const;
 
 export function Brand({ onNavigate }: { onNavigate?: () => void }) {
