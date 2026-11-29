@@ -14,13 +14,352 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      appointments: {
+        Row: {
+          cancelled_at: string | null
+          client_id: string
+          client_name: string
+          created_at: string
+          id: string
+          professional: string
+          service: string
+          shop_id: string
+          slot_id: string
+          starts_at: string
+          status: string
+        }
+        Insert: {
+          cancelled_at?: string | null
+          client_id: string
+          client_name: string
+          created_at?: string
+          id?: string
+          professional: string
+          service: string
+          shop_id: string
+          slot_id: string
+          starts_at: string
+          status?: string
+        }
+        Update: {
+          cancelled_at?: string | null
+          client_id?: string
+          client_name?: string
+          created_at?: string
+          id?: string
+          professional?: string
+          service?: string
+          shop_id?: string
+          slot_id?: string
+          starts_at?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "appointments_shop_id_fkey"
+            columns: ["shop_id"]
+            isOneToOne: false
+            referencedRelation: "barbershops"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "appointments_slot_id_fkey"
+            columns: ["slot_id"]
+            isOneToOne: false
+            referencedRelation: "availability_slots"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      availability_slots: {
+        Row: {
+          ends_at: string
+          id: string
+          professional_id: string
+          shop_id: string
+          starts_at: string
+        }
+        Insert: {
+          ends_at: string
+          id?: string
+          professional_id: string
+          shop_id: string
+          starts_at: string
+        }
+        Update: {
+          ends_at?: string
+          id?: string
+          professional_id?: string
+          shop_id?: string
+          starts_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "availability_slots_professional_id_fkey"
+            columns: ["professional_id"]
+            isOneToOne: false
+            referencedRelation: "professionals"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "availability_slots_shop_id_fkey"
+            columns: ["shop_id"]
+            isOneToOne: false
+            referencedRelation: "barbershops"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      barbershops: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+        }
+        Relationships: []
+      }
+      cancellation_history: {
+        Row: {
+          appointment_id: string
+          cancelled_at: string
+          client_id: string
+          id: string
+          shop_id: string
+        }
+        Insert: {
+          appointment_id: string
+          cancelled_at?: string
+          client_id: string
+          id?: string
+          shop_id: string
+        }
+        Update: {
+          appointment_id?: string
+          cancelled_at?: string
+          client_id?: string
+          id?: string
+          shop_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cancellation_history_appointment_id_fkey"
+            columns: ["appointment_id"]
+            isOneToOne: true
+            referencedRelation: "appointments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cancellation_history_shop_id_fkey"
+            columns: ["shop_id"]
+            isOneToOne: false
+            referencedRelation: "barbershops"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      owner_notifications: {
+        Row: {
+          appointment_id: string
+          created_at: string
+          id: string
+          message: string
+          provider_message_id: string | null
+          shop_id: string
+          state: string
+        }
+        Insert: {
+          appointment_id: string
+          created_at?: string
+          id?: string
+          message: string
+          provider_message_id?: string | null
+          shop_id: string
+          state?: string
+        }
+        Update: {
+          appointment_id?: string
+          created_at?: string
+          id?: string
+          message?: string
+          provider_message_id?: string | null
+          shop_id?: string
+          state?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "owner_notifications_appointment_id_fkey"
+            columns: ["appointment_id"]
+            isOneToOne: true
+            referencedRelation: "appointments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "owner_notifications_shop_id_fkey"
+            columns: ["shop_id"]
+            isOneToOne: false
+            referencedRelation: "barbershops"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      professionals: {
+        Row: {
+          avatar_url: string | null
+          id: string
+          name: string
+          shop_id: string
+          specialties: string
+          user_id: string | null
+        }
+        Insert: {
+          avatar_url?: string | null
+          id?: string
+          name: string
+          shop_id: string
+          specialties?: string
+          user_id?: string | null
+        }
+        Update: {
+          avatar_url?: string | null
+          id?: string
+          name?: string
+          shop_id?: string
+          specialties?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "professionals_shop_id_fkey"
+            columns: ["shop_id"]
+            isOneToOne: false
+            referencedRelation: "barbershops"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          full_name: string
+          id: string
+          service_preferences: string
+          whatsapp: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          full_name?: string
+          id: string
+          service_preferences?: string
+          whatsapp?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          full_name?: string
+          id?: string
+          service_preferences?: string
+          whatsapp?: string
+        }
+        Relationships: []
+      }
+      shop_notification_settings: {
+        Row: {
+          owner_whatsapp: string
+          shop_id: string
+          updated_at: string
+        }
+        Insert: {
+          owner_whatsapp?: string
+          shop_id: string
+          updated_at?: string
+        }
+        Update: {
+          owner_whatsapp?: string
+          shop_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shop_notification_settings_shop_id_fkey"
+            columns: ["shop_id"]
+            isOneToOne: true
+            referencedRelation: "barbershops"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: string
+          shop_id: string
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: string
+          shop_id: string
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: string
+          shop_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_roles_shop_id_fkey"
+            columns: ["shop_id"]
+            isOneToOne: false
+            referencedRelation: "barbershops"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      available_slots: {
+        Args: never
+        Returns: {
+          ends_at: string
+          id: string
+          professional_id: string
+          shop_id: string
+          starts_at: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "availability_slots"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      book_slot: {
+        Args: { p_service: string; p_slot: string }
+        Returns: string
+      }
+      can_read_customer: { Args: { p_customer: string }; Returns: boolean }
+      cancel_appointment: { Args: { p_id: string }; Returns: undefined }
+      create_barbershop: { Args: { p_name: string }; Returns: string }
+      is_appointment_barber: { Args: { p_slot: string }; Returns: boolean }
+      link_barber: {
+        Args: { p_professional: string; p_user: string }
+        Returns: undefined
+      }
+      owns_shop: { Args: { p_shop: string }; Returns: boolean }
     }
     Enums: {
       [_ in never]: never

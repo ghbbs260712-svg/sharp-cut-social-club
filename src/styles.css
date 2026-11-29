@@ -99,6 +99,9 @@
   --border: oklch(0.30 0.007 80);
   --input: var(--border);
   --ring: var(--primary);
+  --google-auth-background: oklch(0.187 0.002 286);
+  --google-auth-border: oklch(0.651 0.004 130);
+  --google-auth-foreground: oklch(0.916 0.003 130);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -363,6 +366,32 @@ html { scroll-behavior: smooth; }
 .appointment-demo-heading .eyebrow { margin-bottom: 14px; }
 .appointment-demo-heading + .appointment-results .appointment-records { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .appointment-demo-heading + .appointment-results .appointment-record-header { flex-wrap: wrap; }
+.account-access { max-width: 540px; }
+.account-form { display: grid; gap: 18px; max-width: 640px; margin-top: 24px; }
+.account-form label, .account-shop-select { display: grid; gap: 9px; font-size: 12px; }
+.account-form input, .account-form select, .account-form textarea, .account-shop-select select { width: 100%; min-width: 0; min-height: 48px; border: 1px solid var(--input); border-radius: 3px; background: var(--card); color: var(--foreground); padding: 12px; font: inherit; font-size: 14px; }
+.account-form textarea { min-height: 100px; }
+.account-form .barber-button { justify-self: start; }
+.account-social { display: grid; gap: 12px; margin-top: 24px; }
+.account-social .barber-button { width: 100%; }
+.google-auth { background: var(--google-auth-background); border-color: var(--google-auth-border); color: var(--google-auth-foreground); min-height: 46px; font-size: 14px; }
+.google-auth svg { width: 18px; height: 18px; }
+.account-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.account-feedback { border-left: 2px solid var(--primary); padding: 16px; margin-block: 20px; font-size: 13px; line-height: 1.7; color: var(--foreground); }
+.account-tabs { display: flex; flex-wrap: wrap; height: auto; justify-content: flex-start; gap: 8px; margin-block: 28px; background: var(--background); }
+.account-tabs [role=tab] { flex: none; gap: 8px; min-height: 44px; font-size: 12px; }
+.account-tabs svg { width: 16px; height: 16px; }
+.account-section-title { font-family: var(--font-display); font-size: 25px; font-weight: 400; text-transform: uppercase; }
+.account-band { padding-block: 28px; margin-top: 28px; border-top: 1px solid var(--border); }
+.account-professional { padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+.account-table-wrap { max-width: 100%; overflow-x: auto; margin-top: 20px; }
+.account-table { width: 100%; text-align: left; font-size: 12px; border-collapse: collapse; }
+.account-table th, .account-table td { padding: 14px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.account-table th { color: var(--primary); font-weight: 500; }
+.account-notification { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 12px; line-height: 1.9; border-left: 2px solid var(--primary); padding: 20px; margin-top: 20px; background: var(--card); }
+.account-notification strong { color: var(--primary); }
+.account-avatar { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; }
+.account-shop-select { max-width: 640px; margin-top: 20px; }
 
 @media (min-width: 1001px) and (max-width: 1200px) {
   .header-inner { gap: 20px; }
@@ -374,6 +403,8 @@ html { scroll-behavior: smooth; }
   .appointment-flow { margin-top: 0; }
 }
 @media (max-width: 700px) {
+  .account-form .barber-button { width: 100%; white-space: normal; height: auto; min-height: 46px; }
+  .account-tabs [role=tab] { flex: 1 1 40%; }
   .appointment-demo-heading { flex-direction: column; }
   .appointment-demo-heading + .appointment-results .appointment-records { grid-template-columns: minmax(0, 1fr); }
   .appointments-section { padding-top: 35px; }

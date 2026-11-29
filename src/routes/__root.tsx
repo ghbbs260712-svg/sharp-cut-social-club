@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header, Footer } from '@/components/barber-site';
 import { Button } from '@/components/ui/button';
+import { AccountSession } from '@/components/account-session';
 
 function NotFoundComponent() {
   return (
@@ -116,9 +117,11 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <AccountSession>
       <Header />
       <main><Outlet /></main>
       <Footer />
+      </AccountSession>
     </QueryClientProvider>
   );
 }

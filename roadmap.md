@@ -25,3 +25,11 @@
 - [x] Adicionar exemplos fictícios isolados, sem telefone ou armazenamento, com entrada e saída da demonstração.
 - [x] Permitir confirmação de cancelamento fictício, preservar o histórico e identificar a simulação.
 - [x] Testar cancelamento, isolamento e visual em computador e celular.
+
+## Cancelamento direto e contas
+- [ ] Atualizar demonstração para Cancelado, liberar horário fictício e simular aviso ao proprietário.
+- [ ] Criar perfis básicos, funções por barbearia, profissionais e disponibilidade com acesso protegido.
+- [ ] Criar entrada e cadastro de contas, consulta própria e cancelamento imediato com histórico e liberação do horário.
+- [ ] Permitir ao proprietário gerenciar sua barbearia e configurar WhatsApp privado.
+- [ ] Verificar regras e fluxos reais autenticados.
+- [ ] Ativar envio automático oficial — conexão WhatsApp recusada; requer conta Business, modelo aprovado e confirmação de entrega.
