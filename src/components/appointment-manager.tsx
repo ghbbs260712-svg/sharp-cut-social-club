@@ -137,7 +137,7 @@ export function AppointmentList({
         <DialogContent className="cancellation-dialog">
           <DialogTitle>Confirmar cancelamento</DialogTitle>
           <DialogDescription>
-            Tem certeza de que deseja cancelar este agendamento?
+            Tem certeza de que deseja solicitar o cancelamento?
           </DialogDescription>
           {selected && (
             <p className="cancellation-summary">

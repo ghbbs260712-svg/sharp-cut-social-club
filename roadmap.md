@@ -16,3 +16,7 @@
 - [x] Bloquear cancelamentos de horários passados e preservar o histórico na interface.
 - [x] Testar validações, navegação, confirmação e estados sem banco conectado.
 - [ ] Ativar consulta e cancelamento reais — requer Lovable Cloud, verificação de posse do WhatsApp e provedor de mensagens.
+
+## Conferência do documento enviado
+- [x] Alinhar a pergunta de confirmação ao texto solicitado.
+- [x] Verificar consulta sem envio de dados, regras de cancelamento e navegação em computador e celular.
