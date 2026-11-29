@@ -356,6 +356,13 @@ html { scroll-behavior: smooth; }
 .cancellation-dialog { border-radius: 3px; }
 .cancellation-summary { color: var(--primary); font-size: 12px; line-height: 1.7; }
 .cancellation-history-note { color: var(--muted-foreground); font-size: 11px; line-height: 1.7; }
+.appointment-demo-entry { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 20px; }
+.appointment-demo-entry p { color: var(--muted-foreground); font-size: 11px; line-height: 1.7; max-width: 260px; }
+.appointment-demo-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding-bottom: 26px; border-bottom: 1px solid var(--border); }
+.appointment-demo-heading > div { min-width: 0; max-width: 720px; }
+.appointment-demo-heading .eyebrow { margin-bottom: 14px; }
+.appointment-demo-heading + .appointment-results .appointment-records { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.appointment-demo-heading + .appointment-results .appointment-record-header { flex-wrap: wrap; }
 
 @media (min-width: 1001px) and (max-width: 1200px) {
   .header-inner { gap: 20px; }
@@ -367,6 +374,8 @@ html { scroll-behavior: smooth; }
   .appointment-flow { margin-top: 0; }
 }
 @media (max-width: 700px) {
+  .appointment-demo-heading { flex-direction: column; }
+  .appointment-demo-heading + .appointment-results .appointment-records { grid-template-columns: minmax(0, 1fr); }
   .appointments-section { padding-top: 35px; }
   .appointment-lookup, .appointment-setup, .appointment-record { padding: 22px; }
   .appointment-panel-heading h2, .appointment-setup h2 { font-size: 25px; }

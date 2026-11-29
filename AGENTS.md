@@ -33,3 +33,4 @@ use the editor.
 - Keep shared navigation, footer, presentation sections and demo dialogs in the browser-safe site module; leaf routes compose them and own their page metadata to keep navigation and styling consistent.
 - Booking uses a shared browser-safe WhatsApp URL helper, including the selected service and fictional-reservation context; use recipient-free sharing until an authorized number is supplied, never the fictional display phone.
 - Use asset JSON pointers for generated photos and global semantic CSS tokens for the visual system to keep media portable and styling consistent.
+- Appointment demos use phone-free fixtures created on entry and isolated, memory-only state; exiting unmounts the demo so examples and cancellation changes never reach real data or storage.

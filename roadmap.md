@@ -20,3 +20,8 @@
 ## Conferência do documento enviado
 - [x] Alinhar a pergunta de confirmação ao texto solicitado.
 - [x] Verificar consulta sem envio de dados, regras de cancelamento e navegação em computador e celular.
+
+## Demonstração de agendamentos
+- [x] Adicionar exemplos fictícios isolados, sem telefone ou armazenamento, com entrada e saída da demonstração.
+- [x] Permitir confirmação de cancelamento fictício, preservar o histórico e identificar a simulação.
+- [x] Testar cancelamento, isolamento e visual em computador e celular.

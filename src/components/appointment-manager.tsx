@@ -5,8 +5,10 @@ import {
   Clock3,
   Database,
   LockKeyhole,
+  Play,
   ShieldCheck,
   UserRound,
+  X,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -22,6 +24,7 @@ import {
   whatsappSchema,
   type ClientAppointment,
 } from '@/lib/appointment-rules';
+import { createDemoAppointments } from '@/lib/demo-appointments';
 
 function formatAppointmentDate(startsAt: string) {
   const date = new Date(startsAt);
@@ -39,9 +42,11 @@ function formatAppointmentDate(startsAt: string) {
 export function AppointmentList({
   appointments,
   onRequestCancellation,
+  demo = false,
 }: {
   appointments: ClientAppointment[];
   onRequestCancellation: (appointmentId: string) => Promise<void>;
+  demo?: boolean;
 }) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [requestedIds, setRequestedIds] = useState<Set<string>>(() => new Set());
@@ -83,7 +88,9 @@ export function AppointmentList({
       {success && (
         <div className="appointment-success" role="status">
           <CheckCircle2 aria-hidden="true" />
-          <span>A barbearia recebeu sua solicitação de cancelamento. O histórico foi preservado.</span>
+          <span>{demo
+            ? 'Demonstração: cancelamento solicitado no agendamento fictício. Nada foi enviado à barbearia; o histórico de exemplo foi preservado.'
+            : 'A barbearia recebeu sua solicitação de cancelamento. O histórico foi preservado.'}</span>
         </div>
       )}
       <div className="appointment-records">
@@ -94,7 +101,7 @@ export function AppointmentList({
             <article className="appointment-record" key={appointment.id}>
               <div className="appointment-record-header">
                 <div>
-                  <span className="appointment-record-label">Agendamento</span>
+                  <span className="appointment-record-label">{demo ? 'Agendamento fictício' : 'Agendamento'}</span>
                   <h3>{appointment.service}</h3>
                 </div>
                 <span className={`appointment-status status-${current.status}`}>
@@ -145,7 +152,9 @@ export function AppointmentList({
             </p>
           )}
           <p className="cancellation-history-note">
-            O registro não será excluído. A solicitação será enviada à barbearia para análise.
+            {demo
+              ? 'Modo demonstração: apenas o status deste exemplo será alterado. Nenhuma solicitação real será enviada e o registro fictício não será excluído.'
+              : 'O registro não será excluído. A solicitação será enviada à barbearia para análise.'}
           </p>
           {error && <p className="appointment-form-error" role="alert">{error}</p>}
           <DialogFooter className="gap-3 sm:space-x-0">
@@ -166,6 +175,44 @@ export function AppointmentManager() {
   const [whatsapp, setWhatsapp] = useState('');
   const [error, setError] = useState('');
   const [validSubmission, setValidSubmission] = useState(false);
+  const [demoAppointments, setDemoAppointments] = useState<ClientAppointment[] | null>(null);
+
+  function startDemo() {
+    setWhatsapp('');
+    setError('');
+    setValidSubmission(false);
+    setDemoAppointments(createDemoAppointments());
+  }
+
+  if (demoAppointments) {
+    return (
+      <section className="section appointments-section" aria-labelledby="appointment-demo-title">
+        <div className="site-container">
+          <div className="appointment-demo-heading">
+            <div>
+              <span className="eyebrow">Modo demonstração · Dados fictícios</span>
+              <h2 id="appointment-demo-title">Agendamentos de exemplo</h2>
+              <p className="appointment-intro">Todos os nomes, profissionais e horários são fictícios. Nenhum telefone é necessário, nenhuma solicitação é enviada e os exemplos não são salvos nem misturados a agendamentos reais.</p>
+            </div>
+            <Button type="button" variant="editorial" onClick={() => setDemoAppointments(null)}>
+              <X />Sair da demonstração
+            </Button>
+          </div>
+          <AppointmentList
+            demo
+            appointments={demoAppointments}
+            onRequestCancellation={async (id) => {
+              setDemoAppointments((current) => current?.map((appointment) =>
+                appointment.id === id && canRequestCancellation(appointment)
+                  ? { ...appointment, status: 'cancellation_requested' }
+                  : appointment,
+              ) ?? null);
+            }}
+          />
+        </div>
+      </section>
+    );
+  }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -218,6 +265,12 @@ export function AppointmentManager() {
             </div>
             <Button type="submit" variant="gold"><CalendarDays />Consultar agendamentos</Button>
           </form>
+          <div className="appointment-demo-entry">
+            <Button type="button" variant="editorial" onClick={startDemo}>
+              <Play />Testar demonstração
+            </Button>
+            <p>Agendamentos fictícios, sem informar telefone ou enviar solicitações reais.</p>
+          </div>
           {validSubmission && (
             <div className="appointment-unavailable" role="status">
               <Database aria-hidden="true" />
