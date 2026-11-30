@@ -14,3 +14,4 @@ export const professionalSchema = z.object({ shopId: z.uuid(), id: z.uuid().opti
 export const slotSchema = z.object({ shopId: z.uuid(), professionalId: z.uuid(), startsAt: z.iso.datetime(), endsAt: z.iso.datetime() }).refine((s) => Date.parse(s.endsAt) > Date.parse(s.startsAt), 'O fim deve ser depois do início.');
 export const bookingSchema = z.object({ slotId: z.uuid(), service: z.enum(['Corte masculino', 'Barba completa', 'Acabamento']) });
 export const cancellationSchema = z.object({ id: z.uuid() });
+export const barberLinkSchema = z.object({ professionalId: z.uuid(), userId: z.uuid() });

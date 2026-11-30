@@ -17,25 +17,25 @@ describe('solicitação de cancelamento', () => {
     const request = vi.fn().mockResolvedValue(undefined);
     render(<AppointmentList appointments={[futureAppointment]} onRequestCancellation={request} />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Solicitar cancelamento' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Cancelar agendamento' }));
     expect(request).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: 'Confirmar cancelamento' }));
 
     await waitFor(() => expect(request).toHaveBeenCalledWith('appointment-1'));
-    expect(screen.getByRole('button', { name: 'Cancelamento solicitado' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Cancelado' })).toBeDisabled();
   });
 
   it('mantém o agendamento ativo quando a solicitação falha', async () => {
     const request = vi.fn().mockRejectedValue(new Error('indisponível'));
     render(<AppointmentList appointments={[futureAppointment]} onRequestCancellation={request} />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Solicitar cancelamento' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Cancelar agendamento' }));
     fireEvent.click(screen.getByRole('button', { name: 'Confirmar cancelamento' }));
 
     await waitFor(() => expect(request).toHaveBeenCalledOnce());
     fireEvent.click(screen.getByRole('button', { name: 'Voltar' }));
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Solicitar cancelamento' })).toBeEnabled());
-    expect(screen.queryByRole('button', { name: 'Cancelamento solicitado' })).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Cancelar agendamento' })).toBeEnabled());
+    expect(screen.queryByRole('button', { name: 'Cancelado' })).not.toBeInTheDocument();
   });
 
   it('não oferece cancelamento para um horário passado', () => {

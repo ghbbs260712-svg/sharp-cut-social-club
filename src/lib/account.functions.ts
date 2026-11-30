@@ -1,7 +1,7 @@
 import { createServerFn } from '@tanstack/react-start';
 import { setResponseHeader } from '@tanstack/react-start/server';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
-import { profileSchema, shopSchema, settingsSchema, professionalSchema, slotSchema, bookingSchema, cancellationSchema } from '@/lib/account-schemas';
+import { profileSchema, shopSchema, settingsSchema, professionalSchema, slotSchema, bookingSchema, cancellationSchema, barberLinkSchema } from '@/lib/account-schemas';
 
 export const getWorkspace = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   setResponseHeader('Cache-Control', 'no-store');
@@ -67,4 +67,9 @@ export const cancelAppointment = createServerFn({ method: 'POST' }).middleware([
   const { error } = await context.supabase.rpc('cancel_appointment', { p_id: data.id });
   if (error) throw new Error('Este agendamento não pode ser cancelado. Confira se é seu, futuro e ainda ativo.');
   return { cancelled: true, notification: 'not_configured' as const };
+});
+
+export const linkBarber = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(barberLinkSchema).handler(async ({ data, context }) => {
+  const { error } = await context.supabase.rpc('link_barber', { p_professional: data.professionalId, p_user: data.userId });
+  if (error) throw new Error('Não foi possível vincular a conta à sua barbearia.');
 });

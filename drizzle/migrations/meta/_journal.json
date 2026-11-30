@@ -15,6 +15,13 @@
       "when": 1795974992256,
       "tag": "0001_protect_slots_and_barber_access",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796078710074,
+      "tag": "0002_restrict_professional_identity_updates",
+      "breakpoints": true
     }
   ]
 }

@@ -13,7 +13,7 @@ describe('consulta sem integrações ativadas', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Consultar agendamentos' }));
 
       expect(request).not.toHaveBeenCalled();
-      expect(screen.queryByRole('button', { name: 'Solicitar cancelamento' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Cancelar agendamento' })).not.toBeInTheDocument();
       expect(screen.queryByRole('button', { name: 'Confirmar cancelamento' })).not.toBeInTheDocument();
     } finally {
       request.mockRestore();
@@ -45,10 +45,10 @@ describe('modo demonstração isolado', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Testar demonstração' }));
       const record = document.querySelector('.appointment-record');
       if (!(record instanceof HTMLElement)) throw new Error('Missing demo record');
-      fireEvent.click(within(record).getByRole('button', { name: 'Solicitar cancelamento' }));
-      expect(within(record).getByRole('button', { name: 'Solicitar cancelamento', hidden: true })).toBeEnabled();
+      fireEvent.click(within(record).getByRole('button', { name: 'Cancelar agendamento' }));
+      expect(within(record).getByRole('button', { name: 'Cancelar agendamento', hidden: true })).toBeEnabled();
       fireEvent.click(screen.getByRole('button', { name: 'Confirmar cancelamento' }));
-      await waitFor(() => expect(within(record).getByRole('button', { name: 'Cancelamento solicitado' })).toBeDisabled());
+      await waitFor(() => expect(within(record).getByRole('button', { name: 'Cancelado' })).toBeDisabled());
       expect(document.querySelectorAll('.appointment-record')).toHaveLength(3);
       expect(screen.getByRole('button', { name: 'Cancelamento indisponível' })).toBeDisabled();
       expect(request).not.toHaveBeenCalled();
@@ -61,16 +61,16 @@ describe('modo demonstração isolado', () => {
     render(<AppointmentManager />);
     fireEvent.change(screen.getByRole('textbox'), { target: { value: '(11) 99999-8888' } });
     fireEvent.click(screen.getByRole('button', { name: 'Testar demonstração' }));
-    const cancel = screen.getAllByRole('button', { name: 'Solicitar cancelamento' })[0];
+    const cancel = screen.getAllByRole('button', { name: 'Cancelar agendamento' })[0];
     if (!cancel) throw new Error('Missing cancellation button');
     fireEvent.click(cancel);
     fireEvent.click(screen.getByRole('button', { name: 'Confirmar cancelamento' }));
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Cancelamento solicitado' })).toBeDisabled());
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Cancelado' })).toBeDisabled());
     fireEvent.click(screen.getByRole('button', { name: 'Sair da demonstração' }));
     expect(screen.getByRole('textbox')).toHaveValue('');
     expect(document.querySelectorAll('.appointment-record')).toHaveLength(0);
     fireEvent.click(screen.getByRole('button', { name: 'Testar demonstração' }));
-    expect(screen.queryByRole('button', { name: 'Cancelamento solicitado' })).not.toBeInTheDocument();
-    expect(screen.getAllByRole('button', { name: 'Solicitar cancelamento' })).toHaveLength(2);
+    expect(screen.queryByRole('button', { name: 'Cancelado' })).not.toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: 'Cancelar agendamento' })).toHaveLength(2);
   });
 });
