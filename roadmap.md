@@ -15,7 +15,7 @@
 - [x] Criar interface de consulta por WhatsApp e lista de agendamentos com confirmação de cancelamento.
 - [x] Bloquear cancelamentos de horários passados e preservar o histórico na interface.
 - [x] Testar validações, navegação, confirmação e estados sem banco conectado.
-- [ ] Ativar consulta e cancelamento reais — requer Lovable Cloud, verificação de posse do WhatsApp e provedor de mensagens.
+- [x] Ativar consulta e cancelamento reais pela conta autenticada, sem dar acesso apenas pelo WhatsApp digitado.
 
 ## Conferência do documento enviado
 - [x] Alinhar a pergunta de confirmação ao texto solicitado.
@@ -27,9 +27,9 @@
 - [x] Testar cancelamento, isolamento e visual em computador e celular.
 
 ## Cancelamento direto e contas
-- [ ] Atualizar demonstração para Cancelado, liberar horário fictício e simular aviso ao proprietário.
-- [ ] Criar perfis básicos, funções por barbearia, profissionais e disponibilidade com acesso protegido.
-- [ ] Criar entrada e cadastro de contas, consulta própria e cancelamento imediato com histórico e liberação do horário.
-- [ ] Permitir ao proprietário gerenciar sua barbearia e configurar WhatsApp privado.
-- [ ] Verificar regras e fluxos reais autenticados.
+- [x] Atualizar demonstração para Cancelado, liberar horário fictício e simular aviso ao proprietário.
+- [x] Criar perfis básicos, funções por barbearia, profissionais e disponibilidade com acesso protegido.
+- [x] Criar entrada e cadastro de contas, consulta própria e cancelamento imediato com histórico e liberação do horário.
+- [x] Permitir ao proprietário gerenciar sua barbearia e configurar WhatsApp privado.
+- [x] Verificar regras e fluxos reais autenticados.
 - [ ] Ativar envio automático oficial — conexão WhatsApp recusada; requer conta Business, modelo aprovado e confirmação de entrega.

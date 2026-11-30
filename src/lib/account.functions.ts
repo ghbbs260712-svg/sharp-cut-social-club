@@ -45,10 +45,10 @@ export const saveNotificationSettings = createServerFn({ method: 'POST' }).middl
 export const saveProfessional = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(professionalSchema).handler(async ({ data, context }) => {
   const { data: owner, error: roleError } = await context.supabase.rpc('owns_shop', { p_shop: data.shopId });
   if (roleError || !owner) throw new Error('Acesso restrito ao proprietário desta barbearia.');
-  const fields = { shop_id: data.shopId, name: data.name, specialties: data.specialties, avatar_url: data.avatarUrl || null };
+  const fields = { name: data.name, specialties: data.specialties, avatar_url: data.avatarUrl || null };
   const result = data.id
     ? await context.supabase.from('professionals').update(fields).eq('id', data.id).eq('shop_id', data.shopId).select('id').single()
-    : await context.supabase.from('professionals').insert(fields).select('id').single();
+    : await context.supabase.from('professionals').insert({ ...fields, shop_id: data.shopId }).select('id').single();
   if (result.error) throw new Error('Não foi possível salvar o profissional.');
 });
 

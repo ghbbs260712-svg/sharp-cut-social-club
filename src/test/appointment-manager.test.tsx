@@ -1,6 +1,9 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { AppointmentManager } from '@/components/appointment-manager';
+import type { ReactNode } from 'react';
+
+vi.mock('@tanstack/react-router', () => ({ Link: ({ children }: { children: ReactNode }) => <a>{children}</a> }));
 
 describe('consulta sem integrações ativadas', () => {
   it('não envia o WhatsApp nem oferece cancelamento após uma consulta válida', () => {
