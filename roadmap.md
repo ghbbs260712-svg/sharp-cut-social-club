@@ -33,3 +33,8 @@
 - [x] Permitir ao proprietário gerenciar sua barbearia e configurar WhatsApp privado.
 - [x] Verificar regras e fluxos reais autenticados.
 - [ ] Ativar envio automático oficial — conexão WhatsApp recusada; requer conta Business, modelo aprovado e confirmação de entrega.
+
+## Demonstração completa
+- [ ] Integrar reserva fictícia com serviço, preço, profissional, data, horário, revisão e sucesso.
+- [ ] Sincronizar Meus Agendamentos, cancelamento, disponibilidade e painel demonstrativo do proprietário.
+- [ ] Testar fluxo completo, duplicações, isolamento e telas de computador e celular.

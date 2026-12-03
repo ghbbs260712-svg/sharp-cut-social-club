@@ -7,16 +7,13 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/compone
 import interior from '@/assets/barber-interior.asset.json';
 import cut from '@/assets/barber-cut.asset.json';
 import beard from '@/assets/barber-beard.asset.json';
+import { services } from '@/lib/service-catalog';
+export { services } from '@/lib/service-catalog';
 
 export const photos = [
   { src: interior.url, title: 'O nosso espaço', alt: 'Ambiente sofisticado com cadeiras de couro preto e espelhos iluminados' },
   { src: cut.url, title: 'Precisão em cada corte', alt: 'Barbeiro realizando um corte masculino com tesoura e pente' },
   { src: beard.url, title: 'Cuidado em cada detalhe', alt: 'Acabamento de barba com navalha em uma cadeira de barbearia' },
-];
-export const services = [
-  { name: 'Corte masculino', description: 'Do clássico ao contemporâneo. Um corte que respeita sua personalidade e valoriza seu estilo.', price: 'R$ 65', time: '40 min', image: cut.url, icon: Scissors },
-  { name: 'Barba completa', description: 'Alinhamento, toalha quente e navalha. O ritual de cuidado que a sua barba merece.', price: 'R$ 45', time: '30 min', image: beard.url, icon: Sparkles },
-  { name: 'Acabamento', description: 'Contornos precisos e atenção aos detalhes. O toque final para manter o visual impecável.', price: 'R$ 25', time: '15 min', image: interior.url, icon: ShieldCheck },
 ];
 const navigation = [
   { to: '/', label: 'Início' }, { to: '/servicos', label: 'Serviços' }, { to: '/precos', label: 'Preços' },

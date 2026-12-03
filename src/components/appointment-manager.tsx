@@ -9,7 +9,6 @@ import {
   Play,
   ShieldCheck,
   UserRound,
-  X,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -25,7 +24,7 @@ import {
   whatsappSchema,
   type ClientAppointment,
 } from '@/lib/appointment-rules';
-import { createDemoAppointments } from '@/lib/demo-appointments';
+import { AppointmentDemo } from '@/components/appointment-demo';
 import { cancellationMessage } from '@/lib/cancellation-message';
 
 function formatAppointmentDate(startsAt: string) {
@@ -143,7 +142,7 @@ export function AppointmentList({
       </div>
       {demo && cancelledExample && (
         <div className="account-band" aria-label="Notificação simulada">
-          <span className="eyebrow">Simulação · Não enviada</span>
+          <span className="eyebrow">Notificação simulada com sucesso</span>
           <h3 className="account-section-title">Aviso ao proprietário</h3>
           <p className="appointment-intro">Prévia fictícia da notificação automática. Nenhum número foi utilizado.</p>
           <pre className="account-notification">{cancellationMessage(cancelledExample)}</pre>
@@ -190,43 +189,18 @@ export function AppointmentManager() {
   const [whatsapp, setWhatsapp] = useState('');
   const [error, setError] = useState('');
   const [validSubmission, setValidSubmission] = useState(false);
-  const [demoAppointments, setDemoAppointments] = useState<ClientAppointment[] | null>(null);
+  const [demoActive, setDemoActive] = useState(false);
 
   function startDemo() {
     setWhatsapp('');
     setError('');
     setValidSubmission(false);
-    setDemoAppointments(createDemoAppointments());
+    setDemoActive(true);
   }
 
-  if (demoAppointments) {
+  if (demoActive) {
     return (
-      <section className="section appointments-section" aria-labelledby="appointment-demo-title">
-        <div className="site-container">
-          <div className="appointment-demo-heading">
-            <div>
-              <span className="eyebrow">Modo demonstração · Dados fictícios</span>
-              <h2 id="appointment-demo-title">Agendamentos de exemplo</h2>
-              <p className="appointment-intro">Todos os nomes, profissionais e horários são fictícios. Nenhum telefone é necessário, nenhuma solicitação é enviada e os exemplos não são salvos nem misturados a agendamentos reais.</p>
-            </div>
-            <Button type="button" variant="editorial" onClick={() => setDemoAppointments(null)}>
-              <X />Sair da demonstração
-            </Button>
-          </div>
-          <AppointmentList
-            demo
-            appointments={demoAppointments}
-            onRequestCancellation={async (id) => {
-              setDemoAppointments((current) => current?.map((appointment) =>
-                appointment.id === id && canRequestCancellation(appointment)
-                  ? { ...appointment, status: 'cancelled' }
-                  : appointment,
-              ) ?? null);
-            }}
-          />
-          {demoAppointments.some((a) => a.status === 'cancelled') && <div className="account-band"><h3 className="account-section-title">Horários liberados · Demonstração</h3>{demoAppointments.filter((a) => a.status === 'cancelled').map((a) => <p className="appointment-intro" key={a.id}>{a.professional} · {formatAppointmentDate(a.startsAt)} · Disponível novamente (fictício)</p>)}</div>}
-        </div>
-      </section>
+      <AppointmentDemo onExit={() => setDemoActive(false)} renderAppointments={(appointments, cancel) => <AppointmentList demo appointments={appointments} onRequestCancellation={cancel} />} />
     );
   }
 
