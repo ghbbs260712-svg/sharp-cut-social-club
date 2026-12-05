@@ -35,6 +35,7 @@ use the editor.
 - Use asset JSON pointers for generated photos and global semantic CSS tokens for the visual system to keep media portable and styling consistent.
 - Appointment demos keep bookings, cancellation history, availability and simulated notifications in one isolated memory-only workspace with fixed fictional identities; exiting unmounts it so no demo data reaches real data, network or storage.
 - Share the service catalog between the site and demo booking, and use interval overlap checks for availability so displayed prices stay consistent and appointments cannot overlap.
+- The demo owner dashboard derives metrics and filtered views from existing bookings; timestamped cancellation notifications and read state belong to the parent demo workspace so tab changes preserve them without storage or network.
 - Accounts use a single root session provider and authenticated server functions; profile fields never carry roles, and shop-scoped roles and RLS enforce customer/owner/barber isolation.
 - Booking and cancellation run in transactional database functions with row locks and unique active-slot constraints; cancellation preserves history and frees capacity without waiting on external notifications.
 - Owner notification settings are private shop-scoped rows; unconnected WhatsApp attempts remain explicitly not configured, never sent or delivered.
