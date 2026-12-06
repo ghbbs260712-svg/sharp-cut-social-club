@@ -32,18 +32,27 @@ describe('fluxo completo isolado da demonstração', () => {
       await waitFor(() => expect(within(record).getByRole('button', { name: 'Cancelado' })).toBeDisabled());
       expect(document.querySelectorAll('.appointment-record')).toHaveLength(4);
       fireEvent.mouseDown(screen.getByRole('tab', { name: 'Painel do proprietário' }), { button: 0, ctrlKey: false });
-      const row = screen.getByText('Miguel Exemplo').closest('tr');
+      const row = within(screen.getByRole('table')).getByText('Miguel Exemplo').closest('tr');
       if (!row) throw new Error('Histórico não apareceu no proprietário');
       expect(within(row).getByText('Cancelado')).toBeInTheDocument();
       expect(screen.getByLabelText('09:00 — Disponível')).toBeInTheDocument();
       expect(document.querySelectorAll('.demo-notification')).toHaveLength(1);
+      expect(within(screen.getByLabelText('Total de agendamentos')).getByText('4')).toBeInTheDocument();
+      expect(within(screen.getByLabelText('Agendamentos cancelados')).getByText('1')).toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: 'Marcar como lida' }));
+      expect(screen.getByRole('button', { name: 'Notificação lida' })).toBeDisabled();
       fireEvent.mouseDown(screen.getByRole('tab', { name: 'Agendar fictício' }), { button: 0, ctrlKey: false });
       fireEvent.click(screen.getByRole('button', { name: 'Novo agendamento fictício' }));
       expect(screen.getByRole('button', { name: '09:00 — Disponível' })).toBeEnabled();
+      fireEvent.mouseDown(screen.getByRole('tab', { name: 'Painel do proprietário' }), { button: 0, ctrlKey: false });
+      expect(screen.getByRole('button', { name: 'Notificação lida' })).toBeDisabled();
+      expect(document.querySelectorAll('.demo-notification')).toHaveLength(1);
       fireEvent.click(screen.getByRole('button', { name: 'Sair da demonstração' }));
       fireEvent.click(screen.getByRole('button', { name: 'Testar demonstração' }));
       expect(document.querySelectorAll('.appointment-record')).toHaveLength(3);
       expect(screen.queryByText('Miguel Exemplo')).not.toBeInTheDocument();
+      fireEvent.mouseDown(screen.getByRole('tab', { name: 'Painel do proprietário' }), { button: 0, ctrlKey: false });
+      expect(document.querySelectorAll('.demo-notification')).toHaveLength(0);
       expect(fetchSpy).not.toHaveBeenCalled();
       expect(storageSpy).not.toHaveBeenCalled();
     } finally { fetchSpy.mockRestore(); storageSpy.mockRestore(); }

@@ -40,6 +40,6 @@
 - [x] Testar fluxo completo, duplicações, isolamento e telas de computador e celular.
 
 ## Painel de Gestão demonstrativo
-- [ ] Criar indicadores dinâmicos, pesquisa, filtros, detalhes e resumo da agenda sem alterar reservas.
-- [ ] Registrar notificações únicas com horário do cancelamento e leitura, somente em memória.
-- [ ] Testar indicadores, filtros, notificações e visual em computador e celular.
+- [x] Criar indicadores dinâmicos, pesquisa, filtros, detalhes e resumo da agenda sem alterar reservas.
+- [x] Registrar notificações únicas com horário do cancelamento e leitura, somente em memória.
+- [x] Testar indicadores, filtros, notificações e visual em computador e celular.

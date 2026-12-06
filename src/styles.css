@@ -443,7 +443,7 @@ html { scroll-behavior: smooth; }
 .owner-search svg { position: absolute; top: 14px; left: 12px; width: 16px; height: 16px; color: var(--primary); }
 .owner-search input { padding-left: 36px; }
 .owner-filters > button { width: 44px; height: 44px; }
-.owner-table-wrap { border-block: 1px solid var(--border); margin-top: 22px; }
+.owner-table-wrap { position: relative; border-block: 1px solid var(--border); margin-top: 22px; }
 .owner-table { min-width: 760px; }
 .owner-table th { font-size: 10px; background: var(--card); color: var(--muted-foreground); }
 .owner-table td { vertical-align: middle; font-size: 11px; line-height: 1.6; }
